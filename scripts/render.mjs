@@ -14,9 +14,10 @@ for (const format of [WIDE, PHONE]) {
   await rm(dir, { recursive: true, force: true }) // drops cards of removed projects
   await mkdir(dir, { recursive: true })
   const files = { hero: hero(format, stats), numbers: numbers(format, stats) }
+  for (const year of stats.years) files[`ano-${year.year}`] = numbers(format, year)
   for (const project of projects) files[project.id] = projectCard(format, project)
   await Promise.all(Object.entries(files).map(([id, svg]) => writeFile(new URL(`${id}.svg`, dir), svg)))
   const size = Object.values(files).reduce((sum, svg) => sum + svg.length, 0)
   console.log(`${format.name}: ${Object.keys(files).length} panels, ${(size / 1024).toFixed(0)} KiB`)
 }
-await writeFile(new URL('README.md', root), readme())
+await writeFile(new URL('README.md', root), readme(stats))

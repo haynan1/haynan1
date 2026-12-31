@@ -95,6 +95,7 @@ export function shortDate(iso) {
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`
 }
 
+/** One period in numbers: the last 12 months, or a calendar year when `stats.year` is set. */
 export function numbers(format, stats) {
   const { width, pad } = format
   const wide = format === WIDE
@@ -102,9 +103,9 @@ export function numbers(format, stats) {
   const { active, longest } = activity(stats.days)
   const unit = (n) => `${n} ${n === 1 ? 'dia' : 'dias'}`
   const figures = [
-    [stats.contributions.toLocaleString('pt-BR'), 'contribuições no ano'],
-    [stats.repos.toLocaleString('pt-BR'), 'repositórios públicos'],
-    [unit(active), 'com código no ano'],
+    [stats.contributions.toLocaleString('pt-BR'), stats.contributions === 1 ? 'contribuição' : 'contribuições'],
+    [stats.repos.toLocaleString('pt-BR'), stats.year ? (stats.repos === 1 ? 'repositório criado' : 'repositórios criados') : 'repositórios públicos'],
+    [unit(active), 'com código'],
     [unit(longest), 'maior sequência'],
   ]
   const perRow = wide ? 4 : 2
@@ -114,6 +115,7 @@ export function numbers(format, stats) {
     return `${text(x - 1, y, value, { cls: 'display', size: 44, delay: 150 + i * 90 })}\n${text(x, y + 24, label, { cls: 'muted', delay: 150 + i * 90 })}`
   })
 
+  const period = stats.year ? `ano ${stats.year}` : 'últimos 12 meses'
   const bar = wide ? 172 : 264
   const languages = topLanguages(stats.languages)
   const total = languages.reduce((sum, [, n]) => sum + n, 0)
@@ -142,10 +144,10 @@ export function numbers(format, stats) {
   })
 
   return panel({
-    ...format, height: ly + 26,
-    title: `GitHub de ${login}: ${figures.map(([v, l]) => `${v} ${l}`).join(', ')}. Linguagem principal por repositório: ${languages.map(([l, n]) => `${l} ${n}`).join(', ')}`,
+    ...format, height: languages.length ? ly + 26 : bar - 8,
+    title: `GitHub de ${login}, ${period}: ${figures.map(([v, l]) => `${v} ${l}`).join(', ')}. Linguagem principal por repositório: ${languages.map(([l, n]) => `${l} ${n}`).join(', ')}`,
     faces: ['mono', 'strong', 'display'],
-    body: [command(pad, 44, `gh api users/${login}`), ...blocks, ...segments, ...legend].join('\n'),
+    body: [command(pad, 44, stats.year ? `stats --ano ${stats.year}` : 'stats --12-meses'), ...blocks, ...segments, ...legend].join('\n'),
   })
 }
 
