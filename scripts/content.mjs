@@ -20,6 +20,7 @@ export const projects = [
   { id: 'transcriptor-class', title: 'Transcriptor Class', text: 'Aulas gravadas viram texto, sem nuvem', tag: 'Python', url: repo('transcritor-aulas') },
   { id: 'manual-linux', title: 'Manual Linux', text: 'Comandos e fundamentos do terminal', tag: 'manual', url: `https://${login}.github.io/Manual-Linux/` },
   { id: 'manual-git', title: 'Manual de Git', text: 'Versionamento e fluxo de trabalho', tag: 'manual', url: `https://${login}.github.io/Manual-Git/` },
+  { id: 'mais-projetos', title: 'Mais projetos', text: 'Tem mais projetos, só não estão listados aqui', tag: 'repositórios', url: `https://github.com/${login}?tab=repositories` },
 ]
 
 /** Public repositories the profile does not feature, so "agora" never names them. */
