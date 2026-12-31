@@ -145,7 +145,7 @@ export function numbers(format, stats) {
 
   return panel({
     ...format, height: languages.length ? ly + 26 : bar - 8,
-    title: `GitHub de ${login}, ${period}: ${figures.map(([v, l]) => `${v} ${l}`).join(', ')}. Linguagem principal por repositório: ${languages.map(([l, n]) => `${l} ${n}`).join(', ')}`,
+    title: `GitHub de ${login}, ${period}: ${figures.map(([v, l]) => `${v} ${l}`).join(', ')}${languages.length ? `. Linguagem principal por repositório: ${languages.map(([l, n]) => `${l} ${n}`).join(', ')}` : ''}`,
     faces: ['mono', 'strong', 'display'],
     body: [command(pad, 44, stats.year ? `stats --ano ${stats.year}` : 'stats --12-meses'), ...blocks, ...segments, ...legend].join('\n'),
   })
