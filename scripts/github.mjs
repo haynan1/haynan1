@@ -12,9 +12,9 @@ const QUERY = `query($login: String!) {
   }
 }`
 
-export function shape(login, user) {
+export function shape(login, user, unlisted = []) {
   const own = user.repositories.nodes.filter((r) => !r.isFork && r.name !== login)
-  const latest = own.find((r) => !r.isArchived)
+  const latest = own.find((r) => !r.isArchived && !unlisted.includes(r.name))
   const calendar = user.contributionsCollection.contributionCalendar
   return {
     repos: user.repositories.totalCount,
@@ -25,7 +25,7 @@ export function shape(login, user) {
   }
 }
 
-export async function fetchStats(login, token) {
+export async function fetchStats(login, token, unlisted) {
   if (!token) throw new Error('GITHUB_TOKEN is not set')
   const response = await fetch('https://api.github.com/graphql', {
     method: 'POST',
@@ -37,5 +37,5 @@ export async function fetchStats(login, token) {
   if (!response.ok || payload?.errors || !payload?.data?.user) {
     throw new Error(`GitHub answered ${response.status}: ${JSON.stringify(payload?.errors ?? payload?.message ?? null)}`)
   }
-  return shape(login, payload.data.user)
+  return shape(login, payload.data.user, unlisted)
 }

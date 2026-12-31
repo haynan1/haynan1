@@ -29,12 +29,12 @@ test('dates follow Brasília, not UTC', () => {
   assert.equal(shortDate('2026-12-31T01:00:00Z'), '30 dez')
 })
 
-test('forks, archives and the profile itself never become "agora"', () => {
+test('forks, archives, unlisted repositories and the profile itself never become "agora"', () => {
   const node = (name, extra) => ({ name, isFork: false, isArchived: false, pushedAt: 'x', primaryLanguage: null, ...extra })
   const result = shape('me', {
-    repositories: { totalCount: 4, nodes: [node('me'), node('f', { isFork: true }), node('old', { isArchived: true }), node('app')] },
+    repositories: { totalCount: 5, nodes: [node('me'), node('f', { isFork: true }), node('old', { isArchived: true }), node('hidden'), node('app')] },
     contributionsCollection: { contributionCalendar: { totalContributions: 0, weeks: [] } },
-  })
+  }, ['hidden'])
   assert.equal(result.latest.name, 'app')
 })
 
